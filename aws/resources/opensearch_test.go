@@ -172,7 +172,7 @@ type describeLimitOpenSearch struct {
 }
 
 func (m *describeLimitOpenSearch) DescribeDomains(ctx context.Context, params *opensearch.DescribeDomainsInput, optFns ...func(*opensearch.Options)) (*opensearch.DescribeDomainsOutput, error) {
-	if len(params.DomainNames) > maxDescribeDomainsPerRequest {
+	if len(params.DomainNames) > 5 { // AWS's limit, written out so a wrong constant fails here
 		return nil, errors.New("Please provide a maximum of 5 domain names to describe.")
 	}
 	m.described = append(m.described, params.DomainNames...)
